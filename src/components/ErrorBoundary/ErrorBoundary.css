@@ -1,0 +1,125 @@
+.error-boundary {
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f7f8fa;
+}
+
+.error-boundary__container {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.error-boundary__content {
+  margin-top: 16px;
+}
+
+.error-boundary__message {
+  color: #646566;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+}
+
+.error-boundary__details {
+  margin: 20px 0;
+  text-align: left;
+  background-color: #fff;
+  border: 1px solid #ebedf0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.error-boundary__details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #323233;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.error-boundary__details summary:hover {
+  color: #1989fa;
+}
+
+.error-boundary__error-info {
+  font-size: 12px;
+  color: #646566;
+}
+
+.error-boundary__error-info h4 {
+  margin: 12px 0 8px 0;
+  font-size: 13px;
+  color: #323233;
+}
+
+.error-boundary__error-info pre {
+  background-color: #f7f8fa;
+  border: 1px solid #ebedf0;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.error-boundary__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .error-boundary {
+    padding: 16px;
+    min-height: 300px;
+  }
+  
+  .error-boundary__message {
+    font-size: 13px;
+  }
+  
+  .error-boundary__actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .error-boundary__actions .rv-button {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+  
+  .error-boundary__details {
+    padding: 12px;
+  }
+  
+  .error-boundary__error-info pre {
+    font-size: 10px;
+    padding: 8px;
+  }
+}
+
+/* 动画效果 */
+.error-boundary__container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

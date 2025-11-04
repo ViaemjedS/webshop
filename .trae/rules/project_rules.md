@@ -1,0 +1,1 @@
+总是检查typescript，保证typescript不报错

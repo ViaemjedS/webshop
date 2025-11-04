@@ -1,0 +1,115 @@
+.profile-page {
+  min-height: 100vh;
+  background-color: #f7f8fa;
+}
+
+.profile-container {
+  padding-bottom: 20px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  padding: 24px 16px;
+  background-color: #fff;
+  margin-bottom: 12px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  margin-right: 16px;
+  background: linear-gradient(135deg, #1989fa, #07c160);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-username {
+  font-size: 20px;
+  font-weight: 600;
+  color: #323233;
+  margin: 0 0 8px 0;
+}
+
+.profile-level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-points {
+  font-size: 14px;
+  color: #969799;
+}
+
+.profile-info-group,
+.profile-member-group,
+.profile-account-group,
+.profile-other-group {
+  margin-bottom: 12px;
+}
+
+.profile-logout {
+  padding: 24px 16px;
+}
+
+.profile-logout .rv-button {
+  height: 44px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* 自定义Cell样式 */
+.profile-page .rv-cell {
+  padding: 12px 16px;
+}
+
+.profile-page .rv-cell__title {
+  font-size: 16px;
+  color: #323233;
+}
+
+.profile-page .rv-cell__value {
+  font-size: 14px;
+  color: #646566;
+}
+
+.profile-page .rv-cell__label {
+  font-size: 12px;
+  color: #969799;
+  margin-top: 4px;
+}
+
+/* CellGroup标题样式 */
+.profile-page .rv-cell-group__title {
+  padding: 16px 16px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #646566;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .profile-header {
+    padding: 20px 12px;
+  }
+  
+  .profile-username {
+    font-size: 18px;
+  }
+  
+  .profile-logout {
+    padding: 20px 12px;
+  }
+}

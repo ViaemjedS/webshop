@@ -1,0 +1,251 @@
+/* 桌面端管理员布局样式 */
+.admin-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+}
+
+/* 顶部导航栏 */
+.admin-header {
+  height: 64px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1000;
+}
+
+.header-left .site-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: white;
+}
+
+.header-center .page-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  color: white;
+}
+
+.header-right .user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info .admin-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.user-info .username {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.user-info .logout-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.user-info .logout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 主体区域 */
+.admin-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* 左侧导航栏 */
+.admin-sidebar {
+  width: 260px;
+  background-color: #fff;
+  border-right: 1px solid #e8e8e8;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-nav {
+  padding: 20px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+  margin: 2px 0;
+}
+
+.nav-item:hover {
+  background-color: #f5f5f5;
+}
+
+.nav-item.active {
+  background-color: #fff2e8;
+  border-left-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.nav-item.active .nav-icon {
+  color: #ff6b6b;
+}
+
+.nav-icon {
+  font-size: 20px;
+  margin-right: 14px;
+  display: flex;
+  align-items: center;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.nav-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.nav-item.active .nav-label {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* 主要内容区域 */
+.admin-content {
+  flex: 1;
+  background-color: #fff;
+  overflow-y: auto;
+  padding: 24px;
+  margin: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 响应式设计 - 平板 */
+@media (max-width: 1024px) {
+  .admin-sidebar {
+    width: 220px;
+  }
+  
+  .nav-item {
+    padding: 12px 20px;
+  }
+  
+  .nav-icon {
+    font-size: 18px;
+    margin-right: 12px;
+  }
+  
+  .nav-label {
+    font-size: 14px;
+  }
+  
+  .admin-content {
+    padding: 20px;
+    margin: 12px;
+  }
+}
+
+/* 响应式设计 - 小屏幕 */
+@media (max-width: 768px) {
+  .admin-header {
+    height: 56px;
+    padding: 0 16px;
+  }
+  
+  .header-left .site-title {
+    font-size: 18px;
+  }
+  
+  .header-center .page-title {
+    font-size: 16px;
+  }
+  
+  .user-info .admin-badge,
+  .user-info .username {
+    display: none;
+  }
+  
+  .admin-sidebar {
+    width: 200px;
+  }
+  
+  .nav-item {
+    padding: 10px 16px;
+  }
+  
+  .nav-label {
+    font-size: 13px;
+  }
+  
+  .admin-content {
+    padding: 16px;
+    margin: 8px;
+  }
+}
+
+/* 响应式设计 - 超小屏幕 */
+@media (max-width: 480px) {
+  .admin-body {
+    flex-direction: column;
+  }
+  
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    order: 2;
+  }
+  
+  .sidebar-nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 0;
+  }
+  
+  .nav-item {
+    flex-shrink: 0;
+    flex-direction: column;
+    min-width: 80px;
+    text-align: center;
+    padding: 8px 12px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+  
+  .nav-item.active {
+    border-left: none;
+    border-bottom-color: #ff6b6b;
+  }
+  
+  .nav-icon {
+    margin-right: 0;
+    margin-bottom: 4px;
+  }
+  
+  .nav-label {
+    font-size: 11px;
+  }
+  
+  .admin-content {
+    order: 1;
+    padding: 12px;
+    margin: 4px;
+  }
+}

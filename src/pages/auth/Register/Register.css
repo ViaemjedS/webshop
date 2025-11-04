@@ -1,0 +1,294 @@
+.register-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.register-navbar {
+  background: transparent;
+  color: white;
+}
+
+.register-navbar .rv-nav-bar__title {
+  color: white;
+  font-weight: 600;
+}
+
+.register-navbar .rv-nav-bar__left .rv-icon {
+  color: white;
+}
+
+.register-container {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 10px;
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.register-title {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.register-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  margin: 0;
+}
+
+.register-form {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+}
+
+.register-form .rv-field {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.register-form .rv-field__control {
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.register-form .rv-field__label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.register-form .rv-field--error .rv-field__control {
+  border-color: #ee0a24;
+}
+
+.register-form .rv-field__error-message {
+  color: #ee0a24;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.register-form .rv-field--readonly {
+  cursor: pointer;
+}
+
+.register-form .rv-field--readonly .rv-field__control {
+  background-color: #f8f9fa;
+}
+
+.register-terms {
+  margin: 20px 0;
+}
+
+.register-terms .rv-checkbox {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.terms-link {
+  color: #1989fa;
+  text-decoration: none;
+  margin: 0 2px;
+  transition: color 0.2s;
+}
+
+.terms-link:hover {
+  color: #0570d1;
+  text-decoration: underline;
+}
+
+.terms-error {
+  color: #ee0a24;
+  font-size: 12px;
+  margin-top: 8px;
+  margin-left: 24px;
+}
+
+.register-button {
+  margin-top: 8px;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #07c160 0%, #06a94d 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(7, 193, 96, 0.3);
+  transition: all 0.2s;
+}
+
+.register-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(7, 193, 96, 0.4);
+}
+
+.register-button:active {
+  transform: translateY(0);
+}
+
+.register-button.rv-button--loading {
+  background: #ccc;
+  box-shadow: none;
+}
+
+.register-divider {
+  margin: 20px 0;
+  color: #999;
+}
+
+.register-divider .rv-divider__content {
+  background: white;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.login-prompt {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.login-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.2s;
+}
+
+.login-link:hover {
+  border-bottom-color: white;
+  color: white;
+}
+
+/* 性别选择器样式 */
+.rv-picker {
+  background: white;
+}
+
+.rv-picker__toolbar {
+  border-bottom: 1px solid #ebedf0;
+}
+
+.rv-picker__confirm {
+  color: #1989fa;
+}
+
+.rv-picker__cancel {
+  color: #969799;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .register-container {
+    padding: 16px;
+    padding-top: 10px;
+  }
+  
+  .register-form {
+    padding: 20px;
+  }
+  
+  .register-title {
+    font-size: 24px;
+  }
+  
+  .register-subtitle {
+    font-size: 14px;
+  }
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .register-form {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* 动画效果 */
+.register-form {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 加载状态样式 */
+.register-form .rv-loading {
+  color: #07c160;
+}
+
+/* 错误状态样式 */
+.register-form .rv-field--error {
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* 表单验证提示样式 */
+.register-form .rv-field__error-message {
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 复选框样式优化 */
+.register-terms .rv-checkbox__icon {
+  margin-right: 8px;
+}
+
+.register-terms .rv-checkbox__label {
+  line-height: 1.6;
+}
+
+/* 弹出层样式 */
+.rv-popup--bottom {
+  border-radius: 16px 16px 0 0;
+}
+
+/* 滚动优化 */
+.register-page {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}

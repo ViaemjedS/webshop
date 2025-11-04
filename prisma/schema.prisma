@@ -1,0 +1,121 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Seed configuration
+// Run with: npm run db:seed
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id // This will be the Supabase auth user ID
+  username      String   @unique
+  email         String   @unique
+  gender        Gender
+  phone         String
+  register_time DateTime @default(now())
+  total_points  Int      @default(0)
+  level         UserLevel @default(BRONZE)
+  role          UserRole  @default(MEMBER)
+  
+  orders        Order[]
+  messages      Message[]
+  
+  @@map("users")
+}
+
+model Product {
+  id             String   @id @default(cuid())
+  name           String
+  quantity       Int
+  price          Decimal  @db.Decimal(10, 2)
+  category       String
+  description    String
+  is_recommended Boolean  @default(false)
+  created_at     DateTime @default(now())
+  points_reward  Int      @default(0)
+  image_url      String?
+  
+  orders         Order[]
+  
+  @@map("products")
+}
+
+model Order {
+  id               String        @id @default(cuid())
+  product_id       String
+  user_id          String
+  username         String
+  order_date       DateTime      @default(now())
+  delivery_address String
+  payment_method   PaymentMethod
+  contact_info     String
+  shipping_method  ShippingMethod
+  status           OrderStatus   @default(PENDING)
+  notes            String?
+  quantity         Int
+  total_amount     Decimal       @db.Decimal(10, 2)
+  
+  product          Product       @relation(fields: [product_id], references: [id])
+  user             User          @relation(fields: [user_id], references: [id])
+  
+  @@map("orders")
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  user_id    String
+  username   String
+  content    String
+  created_at DateTime @default(now())
+  is_visible Boolean  @default(true)
+  
+  user       User     @relation(fields: [user_id], references: [id])
+  
+  @@map("messages")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum UserLevel {
+  BRONZE
+  SILVER
+  GOLD
+  PLATINUM
+}
+
+enum UserRole {
+  MEMBER
+  ADMIN
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  ALIPAY
+  WECHAT_PAY
+  CASH_ON_DELIVERY
+}
+
+enum ShippingMethod {
+  STANDARD
+  EXPRESS
+  SAME_DAY
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
